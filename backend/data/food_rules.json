@@ -1,0 +1,176 @@
+{
+  "disclaimer": "Food label awareness only — does NOT constitute medical diagnosis or prescription. Consult a qualified doctor for health conditions or severe allergies.",
+  "allergens": {
+    "peanut": {
+      "label": "Peanuts / Groundnuts",
+      "label_te": "వేరుశెనగ అలర్జీ",
+      "keywords": ["peanut", "peanuts", "groundnut", "groundnuts", "arachis", "వేరుశెనగ"],
+      "harm": "Can trigger hives, swelling, breathing difficulty, or severe anaphylaxis in peanut-allergic individuals."
+    },
+    "tree_nut": {
+      "label": "Tree Nuts (Almond/Cashew/Walnut)",
+      "label_te": "డ్రై ఫ్రూట్స్ / నట్స్ అలర్జీ",
+      "keywords": ["almond", "cashew", "walnut", "pistachio", "hazelnut", "pecan", "tree nut"],
+      "harm": "May cause severe allergic reactions including throat swelling and dizziness."
+    },
+    "milk": {
+      "label": "Milk / Dairy / Lactose",
+      "label_te": "పాలు / లాక్టోస్ అలర్జీ",
+      "keywords": ["milk", "milk solids", "whey", "casein", "lactose", "butter", "cheese", "cream", "dairy", "ghee", "skimmed milk"],
+      "harm": "May trigger allergic reactions, bloating, cramps, or diarrhea in dairy-allergic or lactose-intolerant users."
+    },
+    "gluten": {
+      "label": "Gluten / Wheat",
+      "label_te": "గ్లూటెన్ / గోధుమ అలర్జీ",
+      "keywords": ["wheat", "gluten", "maida", "refined wheat", "barley", "rye", "semolina", "suji", "rava"],
+      "harm": "Can damage the intestinal lining or cause severe digestive distress in celiac/gluten-sensitive individuals."
+    },
+    "soy": {
+      "label": "Soy / Soya",
+      "label_te": "సోయా అలర్జీ",
+      "keywords": ["soy", "soya", "soybean", "soy lecithin", "soya lecithin", "e322"],
+      "harm": "May trigger skin rashes, digestive upset, or allergic reactions in soy-sensitive individuals."
+    },
+    "egg": {
+      "label": "Egg",
+      "label_te": "గుడ్డు అలర్జీ",
+      "keywords": ["egg", "egg powder", "albumin", "mayonnaise", "ovalbumin"],
+      "harm": "Can trigger hives, vomiting, or breathing issues in egg-allergic users."
+    },
+    "shellfish": {
+      "label": "Shellfish / Prawn / Crab",
+      "label_te": "రొయ్యలు / షెల్‌ఫిష్ అలర్జీ",
+      "keywords": ["shellfish", "prawn", "shrimp", "crab", "lobster", "oyster", "mussel"],
+      "harm": "High risk of severe allergic reaction including anaphylaxis."
+    },
+    "sesame": {
+      "label": "Sesame (Til)",
+      "label_te": "నువ్వులు అలర్జీ",
+      "keywords": ["sesame", "til", "gingelly", "tahini"],
+      "harm": "Can trigger mild-to-severe allergic reactions."
+    },
+    "sulfites": {
+      "label": "Sulfites",
+      "label_te": "సల్ఫైట్స్ అలర్జీ",
+      "keywords": ["sulfite", "sulphite", "sodium metabisulfite", "e220", "e221", "e223", "e224"],
+      "harm": "May provoke asthma attacks, wheezing, or headaches in sensitive individuals."
+    },
+    "mustard": {
+      "label": "Mustard",
+      "label_te": "ఆవాలు అలర్జీ",
+      "keywords": ["mustard", "aavalu"],
+      "harm": "May cause itching, swelling, or allergic reactions."
+    }
+  },
+  "junk_ingredients": [
+    {"id": "refined_sugar", "label": "Added / Refined Sugar & HFCS", "keywords": ["sugar", "sucrose", "high fructose corn syrup", "hfcs", "glucose syrup", "invert syrup", "dextrose", "liquid glucose", "corn syrup"], "severity": "high", "penalty": 18, "harm": "Causes rapid blood-sugar spikes, weight gain, tooth decay, and increased diabetes risk."},
+    {"id": "maltodextrin", "label": "Maltodextrin", "keywords": ["maltodextrin"], "severity": "medium", "penalty": 10, "harm": "Very high glycemic index additive that spikes blood glucose faster than table sugar."},
+    {"id": "palm_oil", "label": "Palm Oil / Palmolein", "keywords": ["palm oil", "palmolein", "refined palm", "palm kernel"], "severity": "medium", "penalty": 12, "harm": "High in saturated fats; frequent intake may raise LDL (bad) cholesterol and heart risk."},
+    {"id": "trans_fat", "label": "Hydrogenated Oil / Trans Fat", "keywords": ["trans fat", "partially hydrogenated", "hydrogenated vegetable oil", "vanaspati"], "severity": "high", "penalty": 22, "harm": "Strongly linked to clogged arteries, heart disease, and chronic inflammation."},
+    {"id": "excess_sodium", "label": "High Sodium / Hidden Salt", "keywords": ["sodium", "msg", "monosodium glutamate", "e621", "flavor enhancer", "e627", "e631", "disodium"], "severity": "medium", "penalty": 12, "harm": "Excess sodium raises blood pressure and increases kidney and heart strain."},
+    {"id": "maida", "label": "Maida (Refined Wheat Flour)", "keywords": ["maida", "refined wheat flour", "bleached flour"], "severity": "medium", "penalty": 10, "harm": "Low in fiber; digests rapidly, increasing sugar spikes and digestive sluggishness."},
+    {"id": "artificial_colors", "label": "Artificial Food Dyes", "keywords": ["tartrazine", "e102", "sunset yellow", "e110", "allura red", "e129", "carmoisine", "e122", "brilliant blue", "e133", "synthetic food colour", "artificial color", "artificial colour"], "severity": "high", "penalty": 15, "harm": "Linked in studies to hyperactivity in children and allergic sensitivity in some people."},
+    {"id": "preservatives", "label": "Chemical Preservatives (Benzoate/TBHQ)", "keywords": ["sodium benzoate", "e211", "potassium sorbate", "e202", "tbhq", "e319", "bha", "e320", "bht", "e321", "nitrite", "e250"], "severity": "medium", "penalty": 12, "harm": "Regular consumption of ultra-processed preservatives can irritate the gut and liver over time."},
+    {"id": "artificial_sweetener", "label": "Artificial Sweeteners", "keywords": ["aspartame", "e951", "acesulfame", "e950", "sucralose", "e955", "saccharin", "e954"], "severity": "medium", "penalty": 8, "harm": "May alter taste cravings and gut balance with frequent consumption."},
+    {"id": "phosphoric_acid", "label": "Phosphoric Acid / Carbonated Acids", "keywords": ["phosphoric acid", "e338", "caramel colour", "e150d"], "severity": "medium", "penalty": 12, "harm": "Erodes tooth enamel and strains bone calcium balance and kidneys when consumed regularly."},
+    {"id": "caffeine", "label": "Added Caffeine", "keywords": ["caffeine", "taurine", "guarana"], "severity": "low", "penalty": 8, "harm": "Can raise heart rate, disrupt sleep, and spike anxiety in children or BP patients."}
+  ],
+  "diseases": {
+    "diabetes": {
+      "label": "Diabetes / High Blood Sugar",
+      "risk_ingredients": ["sugar", "sucrose", "hfcs", "high fructose corn syrup", "glucose syrup", "liquid glucose", "invert syrup", "maltodextrin", "maida", "refined wheat flour", "dextrose", "corn syrup"],
+      "max_sugar_g": 6,
+      "warning": "Contains fast-digesting sugars or refined carbs that can spike blood glucose levels."
+    },
+    "hypertension": {
+      "label": "High BP / Hypertension",
+      "risk_ingredients": ["sodium", "msg", "monosodium glutamate", "e621", "salt", "e627", "e631", "sodium benzoate", "e211", "caffeine"],
+      "max_sodium_mg": 350,
+      "warning": "High sodium or flavor enhancers may worsen blood pressure."
+    },
+    "heart": {
+      "label": "Heart Disease / High Cholesterol",
+      "risk_ingredients": ["palm oil", "palmolein", "trans fat", "partially hydrogenated", "hydrogenated vegetable oil", "vanaspati", "sodium", "saturated fat"],
+      "max_sat_fat_g": 3,
+      "warning": "Saturated/trans fats or high sodium increase cardiovascular risk."
+    },
+    "kidney": {
+      "label": "Kidney Disease",
+      "risk_ingredients": ["sodium", "phosphoric acid", "e338", "msg", "e621", "potassium sorbate", "e202", "salt"],
+      "max_sodium_mg": 250,
+      "warning": "High sodium and phosphate/preservative additives put extra strain on kidneys."
+    },
+    "obesity": {
+      "label": "Weight Management / Obesity",
+      "risk_ingredients": ["sugar", "palm oil", "trans fat", "maida", "high fructose corn syrup", "glucose syrup"],
+      "max_calories": 350,
+      "warning": "Calorie-dense ultra-processed fats/sugars work against weight goals."
+    },
+    "acidity": {
+      "label": "Acidity / Gastritis / Ulcer",
+      "risk_ingredients": ["phosphoric acid", "citric acid", "caffeine", "sodium benzoate", "chili", "spicy"],
+      "warning": "Acidic additives, caffeine, or heavy spice enhancers can aggravate acidity."
+    },
+    "asthma": {
+      "label": "Asthma / Respiratory Sensitivity",
+      "risk_ingredients": ["sulfite", "sulphite", "sodium metabisulfite", "e223", "tartrazine", "e102", "msg", "e621"],
+      "warning": "Sulfites, certain synthetic dyes, or MSG may trigger wheezing in sensitive people."
+    },
+    "celiac": {
+      "label": "Celiac / Gluten Sensitivity",
+      "risk_ingredients": ["wheat", "gluten", "maida", "refined wheat flour", "barley", "rye", "semolina"],
+      "warning": "Contains gluten grains that must be strictly avoided."
+    }
+  },
+  "sample_products": [
+    {
+      "name": "Instant Masala Noodles",
+      "brand": "Sample Pack",
+      "ingredients": "Refined Wheat Flour (Maida), Palm Oil, Iodised Salt, Sugar, Flavour Enhancer (E621 / MSG, E627, E631), Maltodextrin, Soy Sauce Powder, Wheat Gluten, Artificial Colour (E102 Tartrazine), Preservative (E319 TBHQ)",
+      "nutrition_per_100g": {"calories": 445, "sugar_g": 4.2, "sodium_mg": 1180, "saturated_fat_g": 8.4, "trans_fat_g": 0.1},
+      "alternatives": ["Whole-wheat / millet vermicelli (ragi/jowar upma)", "Homemade vegetable oats khichdi"]
+    },
+    {
+      "name": "Sweetened Cola Soft Drink",
+      "brand": "Sample Bottle",
+      "ingredients": "Carbonated Water, Sugar, High Fructose Corn Syrup, Caramel Colour (E150d), Phosphoric Acid (E338), Caffeine, Natural & Artificial Flavours",
+      "nutrition_per_100g": {"calories": 44, "sugar_g": 10.8, "sodium_mg": 12, "saturated_fat_g": 0, "trans_fat_g": 0},
+      "alternatives": ["Tender coconut water (dabbu neellu)", "Unsweetened buttermilk (majjiga) or lemon water"]
+    },
+    {
+      "name": "Crispy Masala Potato Chips",
+      "brand": "Sample Pouch",
+      "ingredients": "Potatoes, Refined Palmolein Oil, Salt, Sugar, Maltodextrin, Spices, Milk Solids, Monosodium Glutamate (E621), Sunset Yellow (E110), Sodium Benzoate (E211)",
+      "nutrition_per_100g": {"calories": 540, "sugar_g": 3.5, "sodium_mg": 780, "saturated_fat_g": 14.5, "trans_fat_g": 0.2},
+      "alternatives": ["Roasted makhana (fox nuts) with light pepper", "Home-roasted peanuts or chana (if no peanut allergy)"]
+    },
+    {
+      "name": "Choco Peanut Energy Cookies",
+      "brand": "Sample Pack",
+      "ingredients": "Refined Wheat Flour (Maida), Sugar, Palm Oil, Peanuts (12%), Milk Solids, Invert Syrup, Soy Lecithin (E322), Partially Hydrogenated Vegetable Oil, Artificial Vanilla Flavour",
+      "nutrition_per_100g": {"calories": 495, "sugar_g": 28.0, "sodium_mg": 240, "saturated_fat_g": 11.2, "trans_fat_g": 0.8},
+      "alternatives": ["Ragi / bajra biscuits without added palm oil", "Fresh fruit with roasted seeds"]
+    },
+    {
+      "name": "Packaged Mango Fruit Drink",
+      "brand": "Sample Tetra",
+      "ingredients": "Water, Mango Pulp (14%), Sugar, Glucose Syrup, Citric Acid, Preservative (E211 Sodium Benzoate), Synthetic Food Colour (E102, E110)",
+      "nutrition_per_100g": {"calories": 62, "sugar_g": 14.2, "sodium_mg": 18, "saturated_fat_g": 0, "trans_fat_g": 0},
+      "alternatives": ["Whole fresh fruit (adds natural fiber)", "Homemade diluted curd lassi without refined sugar"]
+    },
+    {
+      "name": "Plain Rolled Oats",
+      "brand": "Sample Pack",
+      "ingredients": "100% Whole Grain Rolled Oats",
+      "nutrition_per_100g": {"calories": 379, "sugar_g": 0.9, "sodium_mg": 6, "saturated_fat_g": 1.2, "trans_fat_g": 0},
+      "alternatives": ["Already a clean choice! Pair with vegetables or nuts you are not allergic to."]
+    },
+    {
+      "name": "Roasted Chana (Bengal Gram)",
+      "brand": "Sample Pack",
+      "ingredients": "Roasted Bengal Gram, Pinch of Iodised Salt",
+      "nutrition_per_100g": {"calories": 369, "sugar_g": 2.4, "sodium_mg": 120, "saturated_fat_g": 0.6, "trans_fat_g": 0},
+      "alternatives": ["Already a clean high-protein snack! Choose unsalted if you have high BP."]
+    }
+  ]
+}

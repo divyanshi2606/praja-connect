@@ -1,0 +1,23 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Runtime SQLite database
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+
+# OS / Editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

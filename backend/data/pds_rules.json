@@ -1,0 +1,92 @@
+{
+  "dataset_note": "Sample AP PDS reference rules for hackathon demonstration. Official monthly allocations and subsidized rates are governed by AP Civil Supplies notifications.",
+  "last_updated": "2026-12",
+  "cards": {
+    "rice_bpl": {
+      "label": "Rice Card / BPL (White Card)",
+      "label_te": "రైస్ కార్డ్ / తెల్ల కార్డ్ (BPL)",
+      "mode": "per_member_rice",
+      "rice_kg_per_member": 5,
+      "rice_max_kg": 25,
+      "sugar_kg_per_card": 0.5,
+      "toor_dal_kg_per_card": 1.0,
+      "kerosene_l_per_card": 0.0,
+      "official_prices_rs": {
+        "rice": 1,
+        "sugar": 17,
+        "toor_dal": 67,
+        "kerosene": 15
+      },
+      "market_value_rs": {
+        "rice": 42,
+        "sugar": 44,
+        "toor_dal": 150,
+        "kerosene": 95
+      }
+    },
+    "aay": {
+      "label": "AAY (Antyodaya Anna Yojana)",
+      "label_te": "అంత్యోదయ అన్న యోజన (AAY)",
+      "mode": "fixed_rice",
+      "fixed_rice_kg": 35,
+      "sugar_kg_per_card": 1.0,
+      "toor_dal_kg_per_card": 1.0,
+      "kerosene_l_per_card": 0.0,
+      "official_prices_rs": {
+        "rice": 1,
+        "sugar": 13.5,
+        "toor_dal": 67,
+        "kerosene": 15
+      },
+      "market_value_rs": {
+        "rice": 42,
+        "sugar": 44,
+        "toor_dal": 150,
+        "kerosene": 95
+      }
+    },
+    "phh": {
+      "label": "PHH (Priority Household)",
+      "label_te": "ప్రాధాన్య కుటుంబ కార్డ్ (PHH)",
+      "mode": "per_member_rice",
+      "rice_kg_per_member": 5,
+      "rice_max_kg": 30,
+      "sugar_kg_per_card": 0.5,
+      "toor_dal_kg_per_card": 1.0,
+      "kerosene_l_per_card": 0.0,
+      "official_prices_rs": {
+        "rice": 0,
+        "sugar": 17,
+        "toor_dal": 67,
+        "kerosene": 15
+      },
+      "market_value_rs": {
+        "rice": 42,
+        "sugar": 44,
+        "toor_dal": 150,
+        "kerosene": 95
+      }
+    },
+    "annapurna": {
+      "label": "Annapurna (Senior Citizen)",
+      "label_te": "అన్నపూర్ణ (సీనియర్ సిటిజన్)",
+      "mode": "fixed_rice",
+      "fixed_rice_kg": 10,
+      "sugar_kg_per_card": 0.0,
+      "toor_dal_kg_per_card": 0.0,
+      "kerosene_l_per_card": 0.0,
+      "official_prices_rs": {
+        "rice": 0,
+        "sugar": 0,
+        "toor_dal": 0,
+        "kerosene": 0
+      },
+      "market_value_rs": {
+        "rice": 42,
+        "sugar": 44,
+        "toor_dal": 150,
+        "kerosene": 95
+      }
+    }
+  }
+}

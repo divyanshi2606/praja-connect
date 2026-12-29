@@ -1,0 +1,50 @@
+{
+  "note": "Official public consumer grievance portals and helplines for citizen-confirmed submission. This app never bypasses logins, OTPs, or CAPTCHAs.",
+  "portals": {
+    "civil_supplies": {
+      "authority": "AP Civil Supplies & PDS Grievance Desk",
+      "authority_te": "ఏపీ పౌర సరఫరాలు & రేషన్ ఫిర్యాదు విభాగం",
+      "url": "https://aepos.ap.gov.in/",
+      "alt_url": "https://pgrs.ap.gov.in/",
+      "helpline": "1967 / 1800-425-2977",
+      "sla_days": 15,
+      "categories": ["ration", "pds", "shortfall", "dealer", "rice card", "fair price shop"]
+    },
+    "legal_metrology": {
+      "authority": "Legal Metrology / Weights & Over-MRP Desk",
+      "authority_te": "తూనికలు & కొలతలు / అధిక MRP ఫిర్యాదు విభాగం",
+      "url": "https://consumerhelpline.gov.in/",
+      "alt_url": "https://pgrs.ap.gov.in/",
+      "helpline": "1915",
+      "sla_days": 15,
+      "categories": ["over-mrp", "mrp", "weight", "extra charge", "bill", "price spike", "petrol", "cylinder", "scale", "service charge"]
+    },
+    "fssai": {
+      "authority": "FSSAI Food Safety Connect",
+      "authority_te": "FSSAI ఆహార భద్రత ఫిర్యాదు విభాగం",
+      "url": "https://foscos.fssai.gov.in/consumergrievance/",
+      "alt_url": "https://consumerhelpline.gov.in/",
+      "helpline": "1800-112-100",
+      "sla_days": 14,
+      "categories": ["food", "restaurant", "hotel", "expired", "adulteration", "allergen", "unsafe", "hygiene", "label", "spoiled", "junk"]
+    },
+    "nch": {
+      "authority": "National Consumer Helpline (NCH)",
+      "authority_te": "జాతీయ వినియోగదారుల హెల్ప్‌లైన్ (NCH)",
+      "url": "https://consumerhelpline.gov.in/",
+      "alt_url": "https://edaakhil.nic.in/",
+      "helpline": "1915 (WhatsApp: 8800001915)",
+      "sla_days": 15,
+      "categories": ["product", "defective", "refund", "warranty", "service", "online", "ecommerce", "shop", "electronics", "general"]
+    },
+    "pgrs": {
+      "authority": "AP Public Grievance Redressal System (PGRS)",
+      "authority_te": "ఏపీ ప్రజా ఫిర్యాదుల పరిష్కార వ్యవస్థ (PGRS)",
+      "url": "https://pgrs.ap.gov.in/",
+      "alt_url": "https://consumerhelpline.gov.in/",
+      "helpline": "1100",
+      "sla_days": 15,
+      "categories": ["local", "ward", "town", "village", "government", "public"]
+    }
+  }
+}

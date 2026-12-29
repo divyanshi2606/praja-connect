@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praja Connect — Telugu Voice AI Consumer Protection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">PC</div>
+        <div>
+          <h1 class="brand-name">Praja Connect <span class="brand-te">ప్రజా కనెక్ట్</span></h1>
+          <p class="brand-tagline" data-i18n="brandTagline">Speak in Telugu. Protect Every Rupee. Know Every Bite.</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="lang-group" title="Website text language">
+          <span class="lang-lbl">Web</span>
+          <select id="uiLangSelect" class="pill-select" aria-label="Website Display Language">
+            <option value="en">English</option>
+            <option value="te">తెలుగు</option>
+          </select>
+        </div>
+        <div class="lang-group" title="Voice conversation language (English, Telugu, Tenglish)">
+          <span class="lang-lbl">Voice</span>
+          <select id="voiceLangSelect" class="pill-select" aria-label="Voice Conversation Language">
+            <option value="te-IN">తెలుగు (Telugu)</option>
+            <option value="en-IN">English</option>
+            <option value="tenglish">Tenglish</option>
+          </select>
+        </div>
+        <button id="openKeysBtn" class="btn-outline-light" data-i18n="btnKeys" title="Configure Sarvam AI & Gemini Keys">AI Keys</button>
+        <button id="engineStatusBtn" class="status-pill" title="Backend & AI engine status">
+          <span class="dot"></span> <span id="engineStatusText">Checking…</span>
+        </button>
+        <button id="openTraceBtn" class="btn-outline-light" data-i18n="btnTrace">Agent Trace</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabbar" aria-label="Consumer protection modules">
+    <div class="tabbar-inner">
+      <button class="tab-btn active" data-tab="bill" data-i18n="tabBill">1. Bill Guard</button>
+      <button class="tab-btn" data-tab="food" data-i18n="tabFood">2. Food &amp; Health</button>
+      <button class="tab-btn" data-tab="ration" data-i18n="tabRation">3. Ration Guard</button>
+      <button class="tab-btn" data-tab="price" data-i18n="tabPrice">4. Fair-Price Check</button>
+      <button class="tab-btn" data-tab="complaint" data-i18n="tabComplaint">5. Complaint Center</button>
+    </div>
+  </nav>
+
+  <!-- Main Workspace -->
+  <main class="container">
+    <!-- Module 1: Bill Forensic Guard -->
+    <section id="tab-bill" class="panel active">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="billTitle">Bill Forensic Guard</h2>
+          <p data-i18n="billSub">Scan or upload a bill photo, explain the problem by voice, and hear every extra or wrong charge explained aloud.</p>
+        </div>
+        <span class="badge-teal" data-i18n="billBadge">Deterministic Math Audit</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 data-i18n="billStep1">Step 1: Capture or Upload Bill Photo</h3>
+          <div class="btn-row">
+            <button id="billCamBtn" class="btn-primary" data-i18n="billOpenCam">Open Camera</button>
+            <label class="btn-secondary file-label">
+              <span data-i18n="billUpload">Upload Photo</span>
+              <input type="file" id="billFileInput" accept="image/*" hidden />
+            </label>
+          </div>
+          <div class="sample-row">
+            <span class="muted">Quick Demo:</span>
+            <button class="chip-btn" data-bill-sample="sample_overcharged_bill.png">Wrong Bill (₹1150)</button>
+            <button class="chip-btn" data-bill-sample="sample_clean_bill.png">Clean Bill (₹326)</button>
+          </div>
+          <div id="billPreviewWrap" class="preview-box hidden">
+            <img id="billPreviewImg" alt="Captured bill preview" />
+            <button id="billClearImg" class="preview-clear" title="Clear image">✕</button>
+          </div>
+
+          <h3 class="mt-4" data-i18n="billStep2">Step 2: Explain Problem by Voice (Optional)</h3>
+          <div class="voice-inline">
+            <button class="btn-mic-sm" data-voice-target="billVoiceNote">🎤 Record</button>
+            <textarea id="billVoiceNote" rows="2" placeholder="e.g., Service charge and carry bag fee were added without asking… / బిల్లులో అదనపు ఛార్జీలు వేశారు"></textarea>
+          </div>
+
+          <details class="mt-3">
+            <summary class="details-toggle">Or paste/type bill lines manually (no API key needed)</summary>
+            <textarea id="billManualText" rows="5" class="mt-2" placeholder="Example:&#10;Rice 5kg 270&#10;Water Bottle 35&#10;Service Charge 94&#10;Carry Bag 25&#10;Total 424"></textarea>
+          </details>
+
+          <button id="analyzeBillBtn" class="btn-accent full mt-4" data-i18n="billAnalyzeBtn">Analyze Bill &amp; Speak Explanation</button>
+        </div>
+
+        <div class="card" id="billResultCard">
+          <h3>Audit Report</h3>
+          <div class="empty-state">
+            <p>Snap a bill photo or click <strong>Wrong Bill (₹1150)</strong> to run a live forensic check for extra fees, wrong totals, duplicates, and over-MRP charges.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 2: Food & Health Safety Guard -->
+    <section id="tab-food" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="foodTitle">Food &amp; Health Safety Guard</h2>
+          <p data-i18n="foodSub">Capture any product image or QR/barcode, link details to your personal health profile, and hear the final voice verdict.</p>
+        </div>
+        <span class="badge-amber" data-i18n="foodBadge">Saved Privately on Device Only</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <!-- Profile Header with Top-Right Mic Icon -->
+          <div class="flex-between profile-head-row">
+            <h3 style="margin:0;"><span data-i18n="profileHeading">Personal &amp; Ration Profile</span> <small class="muted">(localStorage)</small></h3>
+            <div class="btn-row-tight">
+              <button id="loadDemoProfileBtn" class="chip-btn" data-i18n="profileLoadDemo">Load Demo</button>
+              <button id="clearProfileBtn" class="chip-btn chip-danger" data-i18n="profileClear">Clear</button>
+              <button id="profileMicBtn" class="icon-mic-circle" title="AI Voice Profile Assistant (English / Telugu)" aria-label="Voice record profile details">🎤</button>
+            </div>
+          </div>
+
+          <!-- Two-Language AI Guided Profile Voice Assistant Panel -->
+          <div id="profileVoicePanel" class="profile-voice-box hidden mt-2">
+            <div class="flex-between">
+              <strong data-i18n="profileMicTitle">AI Voice Profile Assistant (English / Telugu)</strong>
+              <button id="closeProfileVoiceBtn" class="chip-btn">✕</button>
+            </div>
+            <div class="btn-row mt-2">
+              <span class="tiny-note" style="font-weight:700;">Recording Language:</span>
+              <button class="chip-btn active-chip" data-pv-lang="en-IN">English Recording</button>
+              <button class="chip-btn" data-pv-lang="te-IN">తెలుగు రికార్డింగ్ (Telugu)</button>
+              <button class="chip-btn" data-pv-lang="tenglish">Tenglish Input</button>
+            </div>
+            <p id="pvPromptText" class="pv-prompt mt-2"></p>
+            <div class="btn-row mt-2">
+              <button id="pvPlayPromptBtn" class="btn-secondary">🔊 Play AI Question</button>
+              <button id="pvRecordBtn" class="btn-mic-sm">🎤 Record My Answer</button>
+            </div>
+            <p id="pvStatusMsg" class="tiny-note mt-2">Tap "Play AI Question" to hear every column name in the chosen language, then tap "Record My Answer" to auto-fill!</p>
+            <div class="pv-saved-tracks mt-2">
+              <div id="pvEnTrackWrap" class="hidden">
+                <small class="muted"><strong>English Recording:</strong></small>
+                <audio id="pvAudioEn" controls class="mini-audio-full"></audio>
+              </div>
+              <div id="pvTeTrackWrap" class="hidden mt-1">
+                <small class="muted"><strong>Telugu Recording (తెలుగు):</strong></small>
+                <audio id="pvAudioTe" controls class="mini-audio-full"></audio>
+              </div>
+            </div>
+            <textarea id="pvTranscriptBox" rows="2" class="mt-2" placeholder="Your spoken profile transcript appears here…"></textarea>
+            <button id="pvApplyBtn" class="btn-primary mt-2">Auto-Fill Profile Fields</button>
+          </div>
+
+          <div class="form-grid mt-3">
+            <label>Full Name
+              <input id="pfName" type="text" placeholder="e.g., Ramesh Kumar" />
+            </label>
+            <label>Age
+              <input id="pfAge" type="number" min="1" max="120" placeholder="e.g., 52" />
+            </label>
+            <label>Gender
+              <select id="pfGender">
+                <option value="">Select</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>Phone Number
+              <input id="pfPhone" type="tel" placeholder="e.g., 9876543210" />
+            </label>
+            <label>Height (cm)
+              <input id="pfHeight" type="number" min="50" max="250" placeholder="e.g., 168" />
+            </label>
+            <label>Weight (kg)
+              <input id="pfWeight" type="number" min="5" max="300" placeholder="e.g., 78" />
+            </label>
+            <label>Blood Group
+              <select id="pfBlood">
+                <option value="">Select</option>
+                <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+              </select>
+            </label>
+            <label>Auto BMI
+              <input id="pfBmiDisplay" type="text" readonly placeholder="Enter height & weight" />
+            </label>
+            <label>Ration Card Number
+              <input id="pfRationCard" type="text" placeholder="e.g., WAP1234567890" />
+            </label>
+            <label>Aadhaar Number <small class="muted">(device only)</small>
+              <input id="pfAadhaar" type="text" maxlength="14" placeholder="12-digit (kept local only)" />
+            </label>
+            <label>District
+              <select id="pfDistrict">
+                <option value="">Select District</option>
+              </select>
+            </label>
+            <label>Mandal / Village
+              <input id="pfMandal" type="text" placeholder="e.g., Ibrahimpatnam / Kondapalli" />
+            </label>
+            <label>Fair Price Shop (FPS Number)
+              <input id="pfFps" type="text" placeholder="e.g., FPS-0614021" />
+            </label>
+          </div>
+
+          <label class="mt-2 block">Allergies <small class="muted">(comma-separated: peanut, milk, gluten, soy, egg, shellfish…)</small>
+            <input id="pfAllergies" type="text" placeholder="e.g., Peanut, Milk" />
+          </label>
+          <label class="mt-2 block">Diseases / Health Problems <small class="muted">(diabetes, hypertension/BP, heart, kidney, obesity, acidity, asthma, celiac)</small>
+            <input id="pfDiseases" type="text" placeholder="e.g., Diabetes, High BP" />
+          </label>
+          <button id="saveProfileBtn" class="btn-secondary mt-3" data-i18n="profileSave">Save Profile Privately on This Device</button>
+          <span id="profileSavedMsg" class="save-msg"></span>
+
+          <hr class="divider" />
+          <h3 data-i18n="foodScanTitle">Product / Label / QR Barcode Check</h3>
+          <div class="btn-row">
+            <button id="foodCamBtn" class="btn-primary" data-i18n="foodOpenCam">Scan Product / QR Camera</button>
+            <label class="btn-secondary file-label">
+              <span data-i18n="foodUpload">Upload Label / Photo</span>
+              <input type="file" id="foodFileInput" accept="image/*" hidden />
+            </label>
+            <button class="chip-btn" id="foodSampleLabelBtn">Demo Cookie Label</button>
+          </div>
+          <div id="foodPreviewWrap" class="preview-box hidden">
+            <img id="foodPreviewImg" alt="Captured food label" />
+            <button id="foodClearImg" class="preview-clear" title="Clear image">✕</button>
+          </div>
+
+          <label class="mt-2 block">QR / Barcode Value <small class="muted">(auto-filled from camera or enter EAN like 8901058851298)</small>
+            <input id="foodQrInput" type="text" placeholder="Scan QR/barcode or paste code here…" />
+          </label>
+
+          <div class="voice-inline mt-2">
+            <button class="btn-mic-sm" data-voice-target="foodProductName">🎤 Speak</button>
+            <select id="foodSampleSelect">
+              <option value="">— Pick Sample Product or Type Below —</option>
+            </select>
+          </div>
+          <input id="foodProductName" type="text" class="mt-2" placeholder="Product Name (e.g., Instant Masala Noodles, Sweetened Cola)" />
+          <textarea id="foodIngredientsText" rows="3" class="mt-2" placeholder="Optional: Paste ingredients list from packet (overrides sample library)"></textarea>
+
+          <button id="analyzeFoodBtn" class="btn-accent full mt-3" data-i18n="foodAnalyzeBtn">Check Risks &amp; Play Voice Verdict</button>
+          <p class="tiny-note mt-2">Food-label awareness only — does not constitute medical advice or diagnosis.</p>
+        </div>
+
+        <div class="card" id="foodResultCard">
+          <h3>Personalized Safety Report &amp; Voice Verdict</h3>
+          <div class="empty-state">
+            <p>Load the demo profile (or record your own via the top-right 🎤 mic icon) and scan any product image or QR/barcode to see tailored allergen/health risks and hear the AI voice verdict.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 3: Ration Guard -->
+    <section id="tab-ration" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="rationTitle">Ration Guard (AP PDS)</h2>
+          <p data-i18n="rationSub">Validate or look up ration card details, check exact monthly quotas, and follow the official PDS filing guide.</p>
+        </div>
+        <span class="badge-teal" data-i18n="rationBadge">Zero-Hallucination Quota Math</span>
+      </div>
+
+      <!-- Ration Card Lookup Row -->
+      <div class="card mb-3">
+        <h3 data-i18n="rationLookupTitle">Ration Card Lookup &amp; Verification</h3>
+        <div class="lookup-row">
+          <input id="rationLookupInput" type="text" placeholder="Enter Ration / Rice Card No. (e.g., WAP1234567890 or 12-15 digit ID)" />
+          <button id="rationLookupBtn" class="btn-primary" data-i18n="rationLookupBtn">Lookup Card</button>
+          <button id="rationCopyCardBtn" class="btn-secondary" title="Copy card number for official portal">Copy No.</button>
+          <a href="https://epds1.ap.gov.in/" target="_blank" rel="noopener" class="btn-secondary link-btn">epds1.ap.gov.in ↗</a>
+        </div>
+        <div class="sample-row mt-2">
+          <span class="muted">Test Sample Cards:</span>
+          <button class="chip-btn" data-card-sample="WAP1234567890">WAP1234567890 (BPL, Shortfall)</button>
+          <button class="chip-btn" data-card-sample="281104567890123">281104567890123 (AAY)</button>
+          <button class="chip-btn" data-card-sample="PHH5556667778">PHH5556667778 (PHH)</button>
+          <button class="chip-btn" data-card-sample="ANN1122334455">ANN1122334455 (Annapurna)</button>
+        </div>
+        <div id="rationLookupResult" class="mt-2"></div>
+      </div>
+
+      <div class="grid-3-guide">
+        <div class="card">
+          <h3 data-i18n="rationCalcTitle">Beneficiary Ration Check</h3>
+          <div class="form-grid">
+            <label>Card Type
+              <select id="rationCardType">
+                <option value="rice_bpl">Rice Card / BPL (White Card)</option>
+                <option value="aay">AAY (Antyodaya Anna Yojana)</option>
+                <option value="phh">PHH (Priority Household)</option>
+                <option value="annapurna">Annapurna (Senior Citizen)</option>
+              </select>
+            </label>
+            <label>Family Members
+              <input id="rationMembers" type="number" min="1" max="15" value="4" />
+            </label>
+            <label>Rice Received (kg) <small class="muted">(blank = full)</small>
+              <input id="rationRice" type="number" step="0.5" min="0" placeholder="e.g., 16" />
+            </label>
+            <label>Sugar Received (kg)
+              <input id="rationSugar" type="number" step="0.1" min="0" placeholder="e.g., 0.5" />
+            </label>
+            <label>Toor Dal Received (kg)
+              <input id="rationDal" type="number" step="0.1" min="0" placeholder="e.g., 1.0" />
+            </label>
+            <label>Extra Cash Demanded (₹)
+              <input id="rationExtraCash" type="number" step="1" min="0" value="0" />
+            </label>
+          </div>
+
+          <div class="sample-row mt-3">
+            <span class="muted">Quick Demo:</span>
+            <button class="chip-btn" id="rationShortDemoBtn">4 Members, 16 kg Rice (Shortfall)</button>
+            <button class="chip-btn" id="rationFullDemoBtn">Full Quota Check</button>
+          </div>
+
+          <button id="checkRationBtn" class="btn-accent full mt-4" data-i18n="rationCheckBtn">Verify Monthly Ration Quota</button>
+          <p class="tiny-note mt-2">Sample AP PDS reference rules for demonstration; official quotas follow AP Civil Supplies orders.</p>
+        </div>
+
+        <div class="card" id="rationResultCard">
+          <h3>Entitlement &amp; Shortfall Summary</h3>
+          <div class="empty-state">
+            <p>Look up a card above or enter card type, family size, and received quantities (or speak: <em>“4 members, 16 kg rice”</em>).</p>
+          </div>
+        </div>
+
+        <!-- Ration Card Complaint Side Guide -->
+        <aside class="card side-guide-card" id="rationSideGuide"></aside>
+      </div>
+    </section>
+
+    <!-- Module 4: Fair-Price / Market Variation Check -->
+    <section id="tab-price" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="priceTitle">Fair-Price / Market Variation Check</h2>
+          <p data-i18n="priceSub">Speak any product name and quoted price in English, Telugu, or Tenglish to spot unusual spikes.</p>
+        </div>
+        <span class="badge-amber" data-i18n="priceBadge">English · Telugu · Tenglish</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Check a Product Price</h3>
+          <div class="voice-inline">
+            <button class="btn-mic-sm" data-voice-target="priceProduct">🎤 Speak</button>
+            <input id="priceProduct" type="text" placeholder="e.g., Tomato / tamata / టమాట / Onion / Toor Dal / LPG" />
+          </div>
+
+          <div class="form-grid mt-3">
+            <label>Quoted Price (₹)
+              <input id="priceQuoted" type="number" step="1" min="0" placeholder="e.g., 80" />
+            </label>
+            <label>District / Region
+              <select id="priceDistrict"></select>
+            </label>
+          </div>
+
+          <div class="sample-row mt-3">
+            <span class="muted">Quick Demo:</span>
+            <button class="chip-btn" data-price-demo="Tomato|80">Tomato ₹80 (Spike)</button>
+            <button class="chip-btn" data-price-demo="Onion|42">Onion ₹42 (Fair)</button>
+            <button class="chip-btn" data-price-demo="LPG Cylinder|950">LPG ₹950 (High)</button>
+            <button class="chip-btn" data-price-demo="Toor Dal|195">Toor Dal ₹195</button>
+          </div>
+
+          <button id="checkPriceBtn" class="btn-accent full mt-4" data-i18n="priceCheckBtn">Compare Against Market Data</button>
+          <p class="tiny-note mt-2">Uses clearly labeled sample AP Rythu Bazaar benchmark rates for demonstration.</p>
+
+          <h4 class="mt-4">Tracked Essentials (Sample Benchmarks)</h4>
+          <div id="priceCatalogChips" class="catalog-chips"></div>
+        </div>
+
+        <div class="card" id="priceResultCard">
+          <h3>Market Variation Meter</h3>
+          <div class="empty-state">
+            <p>Enter a product name and quoted price to see whether it is a fair deal, slightly high, or an unusual spike.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module 5: Universal Complaint Center with Side Filing Guide -->
+    <section id="tab-complaint" class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 data-i18n="compTitle">Universal Complaint Center</h2>
+          <p data-i18n="compSub">Draft a formal complaint by voice, generate PDF + QR receipt, and follow the side guide to submit on the official portal.</p>
+        </div>
+        <span class="badge-teal" data-i18n="compBadge">Human-Confirmed Submission</span>
+      </div>
+
+      <div class="grid-3-guide">
+        <div class="card">
+          <h3>Complaint Details</h3>
+          <div class="form-grid">
+            <label>Category
+              <select id="compCategory">
+                <option value="bill">Extra / Wrong Bill Charge / Over-MRP</option>
+                <option value="ration">Ration / PDS Shortfall</option>
+                <option value="food">Unsafe / Expired Food / Restaurant</option>
+                <option value="price spike">Overpricing / Hoarding</option>
+                <option value="product">Defective Product / Warranty / Shop</option>
+                <option value="general">Other Civic / Consumer Issue</option>
+              </select>
+            </label>
+            <label>Shop / Place / Product Name
+              <input id="compSubject" type="text" placeholder="e.g., Sri Lakshmi General & Diner" />
+            </label>
+            <label>Town / Village / District
+              <input id="compLocation" type="text" placeholder="e.g., Small Town, Andhra Pradesh" value="Small Town, Andhra Pradesh" />
+            </label>
+            <label>Your Name (Optional)
+              <input id="compName" type="text" placeholder="Auto-filled from profile" />
+            </label>
+            <label>Phone Number (Optional)
+              <input id="compPhone" type="tel" placeholder="Auto-filled from profile" />
+            </label>
+            <label>Ration Card No. (If PDS)
+              <input id="compRationCard" type="text" placeholder="Auto-filled from profile" />
+            </label>
+            <label>FPS Shop No. (If PDS)
+              <input id="compFps" type="text" placeholder="Auto-filled from profile" />
+            </label>
+          </div>
+
+          <label class="mt-3 block">Describe the Problem (Voice or Text)
+            <div class="voice-inline mt-1">
+              <button class="btn-mic-sm" data-voice-target="compDesc">🎤 Speak</button>
+              <textarea id="compDesc" rows="3" placeholder="Explain what happened in English, Telugu, or Tenglish…"></textarea>
+            </div>
+          </label>
+          <label class="mt-2 block">Attached Evidence / Findings Summary
+            <textarea id="compEvidence" rows="2" placeholder="Auto-filled when you escalate from Bill, Food, Ration, or Price Guard!"></textarea>
+          </label>
+
+          <button id="draftComplaintBtn" class="btn-accent full mt-4" data-i18n="compGenBtn">Generate Complaint Draft, QR &amp; PDF</button>
+          <p class="tiny-note mt-2">Human-in-the-loop safety: this app prepares your official draft &amp; portal guide — you review and submit directly on the official website.</p>
+        </div>
+
+        <div class="card" id="complaintResultCard">
+          <h3>Complaint Filing Packet</h3>
+          <div class="empty-state">
+            <p>Fill details by voice or tap <strong>“Escalate to Complaint”</strong> from any module to generate a formal draft, official portal link, scannable QR, and downloadable PDF.</p>
+          </div>
+          <div id="complaintHistoryWrap" class="mt-4"></div>
+        </div>
+
+        <!-- Complaint Official Website Filing Side Guide -->
+        <aside class="card side-guide-card" id="complaintSideGuide"></aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Robot Voice Chatbox: "Aha" (separate from voice dock) -->
+  <button id="ahaFabBtn" class="aha-fab" title="Chat with Aha AI Voice Assistant" aria-label="Open Aha AI Voice Chat">
+    <span class="aha-robo" aria-hidden="true">🤖</span>
+    <span class="aha-label">Aha</span>
+  </button>
+
+  <section id="ahaChatBox" class="aha-chatbox hidden" aria-label="Aha AI Voice Chat Assistant">
+    <div class="aha-header">
+      <div class="aha-head-left">
+        <span class="aha-robo-sm" aria-hidden="true">🤖</span>
+        <div>
+          <strong data-i18n="ahaTitle">Aha — AI Voice Assistant</strong>
+          <div class="aha-sub" data-i18n="ahaSubtitle">Ask any doubt by voice or text</div>
+        </div>
+      </div>
+      <button id="ahaCloseBtn" class="aha-close" aria-label="Close Aha chat">✕</button>
+    </div>
+    <div class="aha-lang-bar">
+      <span>Language:</span>
+      <select id="ahaLangSelect" aria-label="Aha Voice Chat Language">
+        <option value="te-IN">తెలుగు (Telugu)</option>
+        <option value="en-IN">English</option>
+        <option value="tenglish">Tenglish</option>
+      </select>
+    </div>
+    <div id="ahaMessages" class="aha-messages"></div>
+    <div class="aha-quick-chips">
+      <button class="chip-btn" data-aha-q="Is restaurant service charge mandatory?">Service charge?</button>
+      <button class="chip-btn" data-aha-q="Ration takkuva vaste ela complain cheyali?">Ration complaint</button>
+      <button class="chip-btn" data-aha-q="How to scan product QR for my allergies?">QR food scan</button>
+    </div>
+    <div class="aha-input-row">
+      <button id="ahaMicBtn" class="aha-mic-btn" title="Speak doubt to Aha">🎤</button>
+      <input id="ahaInput" type="text" placeholder="Ask Aha anything…" />
+      <button id="ahaSendBtn" class="btn-accent aha-send-btn">Send</button>
+    </div>
+  </section>
+
+  <!-- Persistent Bottom Floating Voice Agent Bar -->
+  <footer class="voice-dock" aria-label="Persistent English, Telugu, and Tenglish Voice Agent">
+    <div class="voice-dock-inner">
+      <button id="mainMicBtn" class="mic-fab" title="Tap to speak in English, Telugu, or Tenglish">
+        <span class="mic-icon">🎤</span>
+      </button>
+      <div class="voice-dock-mid">
+        <div class="voice-top-row">
+          <strong id="voiceStatusLabel" data-i18n="voiceDockPrompt">Tap Mic to speak in English, Telugu, or Tenglish</strong>
+          <span id="voiceTimer" class="timer hidden">00:00</span>
+          <canvas id="waveCanvas" width="160" height="26" class="wave-canvas"></canvas>
+        </div>
+        <div class="voice-input-row">
+          <input id="globalVoiceText" type="text" placeholder="Say: '4 members 16 kg rice' · 'Tomato 80 rupees' · 'Extra charge in bill' · 'Maggi safe for diabetes?'" />
+          <button id="globalAskBtn" class="btn-primary" data-i18n="askAgentBtn">Ask Agent</button>
+          <button id="stopSpeakBtn" class="btn-secondary hidden" title="Stop speaking">Mute</button>
+        </div>
+      </div>
+      <div class="voice-dock-right">
+        <audio id="recordedAudioPlayer" controls class="mini-audio hidden"></audio>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Live Camera + QR/Barcode Capture Modal -->
+  <div id="cameraModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Camera and QR Scanner">
+    <div class="modal-content">
+      <div class="flex-between mb-2">
+        <h3 id="cameraModalTitle">Scan Bill / Product / QR Code</h3>
+        <button id="closeCameraBtn" class="btn-secondary">Close</button>
+      </div>
+      <div class="camera-stage">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <div class="camera-frame"></div>
+      </div>
+      <div id="qrDetectedBadge" class="qr-detected-badge hidden"></div>
+      <canvas id="cameraCanvas" class="hidden"></canvas>
+      <p id="cameraErrorMsg" class="error-msg hidden"></p>
+      <div class="btn-row mt-3 center">
+        <button id="switchCameraBtn" class="btn-secondary">Switch Camera</button>
+        <button id="snapPhotoBtn" class="btn-accent">Capture Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Local API Keys Settings Modal (Sarvam AI + Gemini) -->
+  <div id="keysModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="AI API Keys Settings">
+    <div class="modal-content">
+      <div class="flex-between mb-2">
+        <h3>Configure AI API Keys (Saved in local <code>.env</code>)</h3>
+        <button id="closeKeysBtn" class="btn-secondary">Close</button>
+      </div>
+      <p class="tiny-note mb-2">
+        Paste your real API keys below to enable instant <strong>Sarvam AI Telugu/Tenglish STT + Bulbul Telugu Voice Output</strong> and <strong>Gemini Vision OCR</strong>. Keys are stored strictly in your local <code>.env</code> file and never sent anywhere except Sarvam/Google.
+      </p>
+      <label class="mt-2 block">Sarvam AI API Key (<code>SARVAM_API_KEY</code>) — <a href="https://www.sarvam.ai/" target="_blank" rel="noopener">Get key ↗</a>
+        <input id="keySarvamInput" type="password" placeholder="Paste your real Sarvam subscription key…" />
+      </label>
+      <label class="mt-3 block">Optional Google Gemini API Key (<code>GEMINI_API_KEY</code>) — <a href="https://aistudio.google.com/" target="_blank" rel="noopener">Get key ↗</a>
+        <input id="keyGeminiInput" type="password" placeholder="Optional — for custom photo OCR & upgraded Aha answers" />
+      </label>
+      <div id="keysStatusMsg" class="tiny-note mt-2"></div>
+      <div class="btn-row mt-3">
+        <button id="saveKeysBtn" class="btn-accent">Save &amp; Activate Immediately</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Agent Trace Slide-Over Drawer -->
+  <aside id="traceDrawer" class="trace-drawer hidden" aria-label="Live AI Agent Trace">
+    <div class="flex-between">
+      <h3>Live AI Agent Trace</h3>
+      <button id="closeTraceBtn" class="btn-secondary">✕</button>
+    </div>
+    <p class="muted tiny-note">Real-time view of every step executed by Praja Connect Voice AI, Aha, QR Scanner, and deterministic Python tools.</p>
+    <div id="traceList" class="trace-list mt-3">
+      <p class="muted">No actions yet. Speak into the mic, chat with Aha, or run any check to see live execution steps.</p>
+    </div>
+  </aside>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/trace.js"></script>
+  <script src="/static/js/camera.js"></script>
+  <script src="/static/js/voice.js"></script>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

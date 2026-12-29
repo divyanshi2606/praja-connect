@@ -1,0 +1,41 @@
+{
+  "dataset_note": "Clearly labeled sample AP Rythu Bazaar & retail market benchmark prices for hackathon demonstration.",
+  "last_updated": "2026-12-29",
+  "districts": {
+    "Small Town (AP Avg)": 1.0,
+    "Visakhapatnam": 1.05,
+    "Vijayawada": 1.04,
+    "Guntur": 0.99,
+    "Tirupati": 1.06,
+    "Rajahmundry": 1.01,
+    "Kakinada": 1.02,
+    "Kurnool": 0.97,
+    "Nellore": 1.00,
+    "Anantapur": 0.98
+  },
+  "items": [
+    {"id": "tomato", "name": "Tomato", "name_te": "టమాట", "unit": "kg", "benchmark": 34, "min": 24, "max": 44, "category": "Vegetables", "aliases": ["tomato", "tomatoes", "tamata", "tamatar", "టమాట", "టమోటా"]},
+    {"id": "onion", "name": "Onion", "name_te": "ఉల్లిపాయ", "unit": "kg", "benchmark": 42, "min": 32, "max": 52, "category": "Vegetables", "aliases": ["onion", "onions", "ullipaya", "ulli", "pyaz", "ఉల్లిపాయ", "ఉల్లి"]},
+    {"id": "potato", "name": "Potato", "name_te": "బంగాళాదుంప", "unit": "kg", "benchmark": 36, "min": 28, "max": 44, "category": "Vegetables", "aliases": ["potato", "potatoes", "bangaladumpa", "alu", "aloo", "బంగాళాదుంప", "ఆలూ"]},
+    {"id": "green_chilli", "name": "Green Chilli", "name_te": "పచ్చిమిర్చి", "unit": "kg", "benchmark": 58, "min": 42, "max": 75, "category": "Vegetables", "aliases": ["green chilli", "chilli", "pachimirchi", "mirchi", "పచ్చిమిర్చి", "మిర్చి"]},
+    {"id": "brinjal", "name": "Brinjal", "name_te": "వంకాయ", "unit": "kg", "benchmark": 38, "min": 28, "max": 48, "category": "Vegetables", "aliases": ["brinjal", "eggplant", "vankaya", "వంకాయ"]},
+    {"id": "okra", "name": "Ladies Finger (Okra)", "name_te": "బెండకాయ", "unit": "kg", "benchmark": 46, "min": 34, "max": 58, "category": "Vegetables", "aliases": ["okra", "ladies finger", "bendakaya", "bhindi", "బెండకాయ"]},
+    {"id": "rice_sona", "name": "Sona Masoori Rice", "name_te": "సోనా మసూరి బియ్యం", "unit": "kg", "benchmark": 54, "min": 46, "max": 64, "category": "Grains", "aliases": ["rice", "sona masoori", "biyyam", "బియ్యం"]},
+    {"id": "toor_dal", "name": "Toor Dal (Red Gram)", "name_te": "కందిపప్పు", "unit": "kg", "benchmark": 148, "min": 130, "max": 168, "category": "Pulses", "aliases": ["toor dal", "red gram", "kandi pappu", "kandipappu", "dal", "pappu", "కందిపప్పు", "పప్పు"]},
+    {"id": "moong_dal", "name": "Moong Dal", "name_te": "పెసరపప్పు", "unit": "kg", "benchmark": 116, "min": 100, "max": 132, "category": "Pulses", "aliases": ["moong dal", "pesara pappu", "pesarapappu", "పెసరపప్పు"]},
+    {"id": "urad_dal", "name": "Urad Dal", "name_te": "మినప్పప్పు", "unit": "kg", "benchmark": 128, "min": 112, "max": 146, "category": "Pulses", "aliases": ["urad dal", "minapa pappu", "minapappu", "మినప్పప్పు"]},
+    {"id": "chana_dal", "name": "Chana Dal", "name_te": "శనగపప్పు", "unit": "kg", "benchmark": 90, "min": 78, "max": 104, "category": "Pulses", "aliases": ["chana dal", "senaga pappu", "sanagapappu", "శనగపప్పు"]},
+    {"id": "sugar", "name": "Sugar", "name_te": "పంచదార", "unit": "kg", "benchmark": 44, "min": 40, "max": 48, "category": "Essentials", "aliases": ["sugar", "panchadara", "cheeni", "పంచదార", "చక్కెర"]},
+    {"id": "atta", "name": "Wheat Flour (Atta)", "name_te": "గోధుమ పిండి", "unit": "kg", "benchmark": 46, "min": 38, "max": 55, "category": "Grains", "aliases": ["atta", "wheat flour", "godhuma pindi", "గోధుమ పిండి"]},
+    {"id": "sunflower_oil", "name": "Sunflower Oil", "name_te": "సన్ఫ్లవర్ నూనె", "unit": "litre", "benchmark": 136, "min": 120, "max": 152, "category": "Oils", "aliases": ["sunflower oil", "cooking oil", "oil", "nune", "నూనె", "వంట నూనె"]},
+    {"id": "groundnut_oil", "name": "Groundnut Oil", "name_te": "వేరుశెనగ నూనె", "unit": "litre", "benchmark": 176, "min": 158, "max": 195, "category": "Oils", "aliases": ["groundnut oil", "peanut oil", "verusenaga nune", "వేరుశెనగ నూనె"]},
+    {"id": "milk", "name": "Toned Milk", "name_te": "పాలు", "unit": "litre", "benchmark": 56, "min": 50, "max": 64, "category": "Dairy", "aliases": ["milk", "paalu", "palu", "పాలు"]},
+    {"id": "eggs", "name": "Eggs", "name_te": "గుడ్లు", "unit": "dozen", "benchmark": 76, "min": 66, "max": 88, "category": "Dairy & Protein", "aliases": ["egg", "eggs", "gudlu", "guddu", "గుడ్లు", "గుడ్డు"]},
+    {"id": "banana", "name": "Banana", "name_te": "అరటిపండు", "unit": "dozen", "benchmark": 55, "min": 42, "max": 70, "category": "Fruits", "aliases": ["banana", "aratipandu", "arati", "అరటిపండు", "అరటి"]},
+    {"id": "apple", "name": "Apple", "name_te": "ఆపిల్", "unit": "kg", "benchmark": 180, "min": 145, "max": 215, "category": "Fruits", "aliases": ["apple", "apples", "ఆపిల్"]},
+    {"id": "lpg_cylinder", "name": "LPG Cylinder (14.2 kg Domestic)", "name_te": "గ్యాస్ సిలిండర్ (14.2 కేజీ)", "unit": "cylinder", "benchmark": 875, "min": 845, "max": 910, "category": "Fuel", "aliases": ["lpg", "gas", "cylinder", "gas cylinder", "గ్యాస్", "సిలిండర్"]},
+    {"id": "salt", "name": "Iodised Salt", "name_te": "ఉప్పు", "unit": "kg", "benchmark": 26, "min": 20, "max": 32, "category": "Essentials", "aliases": ["salt", "uppu", "ఉప్పు"]},
+    {"id": "tea_powder", "name": "Tea Powder", "name_te": "టీ పొడి", "unit": "250g", "benchmark": 118, "min": 95, "max": 145, "category": "Essentials", "aliases": ["tea", "tea powder", "chai", "టీ పొడి"]},
+    {"id": "mineral_water", "name": "Packaged Water Bottle (1L)", "name_te": "మినరల్ వాటర్ (1L)", "unit": "bottle", "benchmark": 20, "min": 15, "max": 20, "category": "Beverages", "aliases": ["water", "water bottle", "mineral water", "neellu", "నీళ్లు"]}
+  ]
+}

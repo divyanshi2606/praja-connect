@@ -1,0 +1,117 @@
+{
+  "dataset_note": "Sample AP test ration cards for demonstration. Official AP Civil Supplies (epds1.ap.gov.in / aepos.ap.gov.in) requires OTP/CAPTCHA and does not provide an open public JSON API.",
+  "ap_districts": [
+    "Alluri Sitharama Raju",
+    "Anakapalli",
+    "Anantapur",
+    "Annamayya",
+    "Bapatla",
+    "Chittoor",
+    "Dr. B.R. Ambedkar Konaseema",
+    "East Godavari",
+    "Eluru",
+    "Guntur",
+    "Kakinada",
+    "Krishna",
+    "Kurnool",
+    "Nandyal",
+    "NTR (Vijayawada)",
+    "Palnadu",
+    "Parvathipuram Manyam",
+    "Prakasam",
+    "Sri Potti Sriramulu Nellore",
+    "Sri Sathya Sai",
+    "Srikakulam",
+    "Tirupati",
+    "Visakhapatnam",
+    "Vizianagaram",
+    "West Godavari",
+    "YSR Kadapa"
+  ],
+  "cards": {
+    "WAP1234567890": {
+      "ration_card_no": "WAP1234567890",
+      "holder_name": "Ramesh Kumar",
+      "card_type": "rice_bpl",
+      "members": 4,
+      "member_names": ["Ramesh Kumar (Head)", "Lakshmi Devi", "Karthik", "Sneha"],
+      "district": "NTR (Vijayawada)",
+      "mandal_village": "Ibrahimpatnam / Kondapalli",
+      "fps_number": "FPS-0614021",
+      "fps_dealer": "Sri Venkateswara Fair Price Shop",
+      "status": "ACTIVE",
+      "e_kyc_status": "VERIFIED",
+      "last_month_txn": {
+        "month": "November 2026",
+        "rice_issued_kg": 16,
+        "rice_entitled_kg": 20,
+        "sugar_issued_kg": 0.5,
+        "dal_issued_kg": 1.0,
+        "note": "4 kg rice shortfall flagged in demo history"
+      }
+    },
+    "281104567890123": {
+      "ration_card_no": "281104567890123",
+      "holder_name": "Sita Mahalakshmi",
+      "card_type": "aay",
+      "members": 5,
+      "member_names": ["Sita Mahalakshmi (Head)", "Narayana Rao", "Padma", "Ravi", "Anu"],
+      "district": "Guntur",
+      "mandal_village": "Tenali / Angalakuduru",
+      "fps_number": "FPS-0723015",
+      "fps_dealer": "Annapurna PDS Outlet",
+      "status": "ACTIVE",
+      "e_kyc_status": "VERIFIED",
+      "last_month_txn": {
+        "month": "November 2026",
+        "rice_issued_kg": 35,
+        "rice_entitled_kg": 35,
+        "sugar_issued_kg": 1.0,
+        "dal_issued_kg": 1.0,
+        "note": "Full monthly entitlement delivered"
+      }
+    },
+    "PHH5556667778": {
+      "ration_card_no": "PHH5556667778",
+      "holder_name": "Venkata Reddy",
+      "card_type": "phh",
+      "members": 3,
+      "member_names": ["Venkata Reddy (Head)", "Bharathi", "Sai Kiran"],
+      "district": "Visakhapatnam",
+      "mandal_village": "Bheemunipatnam / Tagarapuvalasa",
+      "fps_number": "FPS-0318042",
+      "fps_dealer": "Coastal Civil Supplies FPS",
+      "status": "ACTIVE",
+      "e_kyc_status": "PENDING_1_MEMBER",
+      "last_month_txn": {
+        "month": "November 2026",
+        "rice_issued_kg": 15,
+        "rice_entitled_kg": 15,
+        "sugar_issued_kg": 0.5,
+        "dal_issued_kg": 1.0,
+        "note": "Complete delivery; 1 member e-KYC reminder"
+      }
+    },
+    "ANN1122334455": {
+      "ration_card_no": "ANN1122334455",
+      "holder_name": "Subbaiah Naidu",
+      "card_type": "annapurna",
+      "members": 1,
+      "member_names": ["Subbaiah Naidu (Head)"],
+      "district": "Tirupati",
+      "mandal_village": "Chandragiri / Dornakambala",
+      "fps_number": "FPS-1009088",
+      "fps_dealer": "Balaji Senior PDS Centre",
+      "status": "ACTIVE",
+      "e_kyc_status": "VERIFIED",
+      "last_month_txn": {
+        "month": "November 2026",
+        "rice_issued_kg": 10,
+        "rice_entitled_kg": 10,
+        "sugar_issued_kg": 0.0,
+        "dal_issued_kg": 0.0,
+        "note": "Full senior citizen allocation issued"
+      }
+    }
+  }
+}
